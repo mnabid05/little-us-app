@@ -28,5 +28,14 @@ try{
   await first.reload();
   await button(first,"Map").click();
   await first.getByLabel("Search mapped memories").waitFor();
+  for (const page of [first,second]) {
+    await page.reload();
+    await button(page,"Account and partner invite").click();
+    await button(page,"Delete my account…").click();
+    await button(page,"Permanently delete my account").click();
+    await page.getByRole("dialog").waitFor({state:"hidden"});
+    await button(page,"Map").click();
+    await page.getByRole("heading",{name:"Your shared memory map"}).waitFor();
+  }
   console.log("Passed mobile and desktop pairing, invite acceptance, reload and shared map access.");
 }finally{await browser.close();}
